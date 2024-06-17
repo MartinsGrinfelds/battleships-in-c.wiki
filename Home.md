@@ -21,5 +21,12 @@ The game has turns when each team can do one action. The server chooses one play
 ### Playing Area
 The game is happening on a two-dimensional area with a maximum size of 255x255. The area can consist of ships, islands, and mines.
 
+|Y\X|X0 |X1 |X2 |.. |XN |
+|---|---|---|---|---|---|
+|Y0 |   |   |   |   |   |
+|Y1 |   |   |   |   |   |
+|.. |   |   |   |   |   |
+|YM |   |   |   |   |   |
+
 ## Technical Implementation
 Not Great Not Terrible
