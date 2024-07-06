@@ -29,7 +29,7 @@ The game is happening on a two-dimensional area with a maximum size of 255x255. 
 |YM |   |   |   |   |   |
 
 ## Technical Implementation
-This section is about the different variables rules and packets that the game will use.
+This section is about the different variables rules and packets that the game will use. Names/titles or text with multiple words used in the game should have each word starting with a Capital letter.
 
 ### Ships
 Ships have different parameters:
@@ -48,3 +48,12 @@ On area ships have specified:
 |1 |Right      |
 |2 |Down       |
 |3 |Left       |
+
+**Ship Types**
+|ID|Name      |Speed|Shooting range   |Length|Description                                               |
+|--|----------|-----|-----------------|------|----------------------------------------------------------|
+|1 |Base Ship |0    |Infinity         |5     |Base Ship has airplanes on-board, limited movement        |
+|1 |Battleship|1    |25               |4     |Large and slow, can shoot far away                        |
+|1 |Submarine |3    |Infinity Straight|3     |Submarine can shoot torpedos in any direction but straight|
+|1 |Small Ship|2    |10               |2     |Faster ship but limited range                             |
+|1 |Fast Boat |5    |0                |1     |Can be used for intelligence of FOW                       |
