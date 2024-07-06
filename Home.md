@@ -29,4 +29,22 @@ The game is happening on a two-dimensional area with a maximum size of 255x255. 
 |YM |   |   |   |   |   |
 
 ## Technical Implementation
-Not Great Not Terrible
+This section is about the different variables rules and packets that the game will use.
+
+### Ships
+Ships have different parameters:
+- Speed (how many area units can ship move within one turn)
+- Shooting range
+- Size in length
+
+On area ships have specified:
+- Coordinates (ship back x/y)
+- Rotation (around ship back)
+
+**Rotation**
+|ID|Description|
+|--|-----------|
+|0 |Up         |
+|1 |Right      |
+|2 |Down       |
+|3 |Left       |
