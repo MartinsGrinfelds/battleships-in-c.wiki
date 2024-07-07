@@ -33,13 +33,13 @@ This section is about the different variables rules and packets that the game wi
 
 ### Ships
 Ships have different parameters:
-- Speed (how many area units can ship move within one turn)
-- Shooting range
-- Size in length
+- Speed (how many area units can ship move within one turn).
+- Shooting range.
+- Size in length.
 
 On area ships have specified:
-- Coordinates (ship back x/y)
-- Rotation (around ship back)
+- Coordinates (ship back x/y).
+- Rotation (around ship back).
 
 **Rotation**
 |ID|Description|
@@ -49,11 +49,54 @@ On area ships have specified:
 |2 |Down       |
 |3 |Left       |
 
-**Ship Types**
+**Ship Types (Objects)**
 |ID|Name      |Speed|Shooting range   |Length|Description                                               |
 |--|----------|-----|-----------------|------|----------------------------------------------------------|
 |1 |Base Ship |0    |Infinity         |5     |Base Ship has airplanes on-board, limited movement        |
-|1 |Battleship|1    |25               |4     |Large and slow, can shoot far away                        |
-|1 |Submarine |3    |Infinity Straight|3     |Submarine can shoot torpedos in any direction but straight|
-|1 |Small Ship|2    |10               |2     |Faster ship but limited range                             |
-|1 |Fast Boat |5    |0                |1     |Can be used for intelligence of FOW                       |
+|2 |Battleship|1    |25               |4     |Large and slow, can shoot far away                        |
+|3 |Submarine |3    |Infinity Straight|3     |Submarine can shoot torpedos in any direction but straight|
+|4 |Small Ship|2    |10               |2     |Faster ship but limited range                             |
+|5 |Fast Boat |5    |0                |1     |Can be used for intelligence of FOW                       |
+
+**Ship Damage**
+Byte bitmask flag value (1=damaged, 0=undamaged). Ship segments start from the tail.
+|Value|Description                          |
+|-----|-------------------------------------|
+|128  |Reserved                             |
+|64   |Reserved                             |
+|32   |Reserved                             |
+|16   |Ship 5th segment damaged             |
+|8    |Ship 4th segment damaged             |
+|4    |Ship 3rd segment damaged             |
+|2    |Ship 2nd segment damaged             |
+|1    |Ship 1st segment (tail) damaged      |
+
+Ship Rules:
+- Damaged ship cannot move.
+- Ship cannot move into an occupied field.
+
+### Static Objects
+Objects that are to fill up the area so that it is not empty.
+
+**Static (Objects)**
+|ID|Name      |Description                                                  |
+|--|----------|-------------------------------------------------------------|
+|10|Island    |Simple island                                                |
+|11|Rocks     |Rocks in sea                                                 |
+|12|Fish      |Big fish **NOT IMPLEMENTED FOR REALISM**                     |
+|13|Missed Hit|Marked square with missed hit **NOT IMPLEMENTED FOR REALISM**|
+|14|Hit Square|Shown as X on the map where the ship is hit                  |
+
+Static object rules:
+- Cannot be destroyed and not affected by hits.
+
+**Other (Objects)**
+|ID|Name           |Description                                      |
+|--|---------------|-------------------------------------------------|
+|20|Power-Up Mine  |Mine to collect **NOT IMPLEMENTED FOR REALISM**  |
+|21|Mine           |Mine in sea                                      |
+|22|Power-Up Rocket|Rocket to collect **NOT IMPLEMENTED FOR REALISM**|
+|23|Rocket         |Rocket that is flying                            |
+|24|Airplane       |Airplane launched from base ship                 |
+
+### Protocole
