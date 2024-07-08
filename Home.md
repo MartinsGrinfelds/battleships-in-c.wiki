@@ -108,5 +108,20 @@ Other rules:
 
 After the client makes a TCP connection with the server, the client sends a HELLO packet with the player's name. The server then responds with an ACK packet containing the player ID and team ID. After the ACK packet, the server sends a GAME_INFO packet with relevant info such as map size, power-up names IDs, and power-up prices, how many ships can be placed. If a player joins after the lobby phase then the GAME_STATE packet is also sent.
 
+Packet rules:
+- Numbers are in network byte order (Big-Endian).
+
 ### Generic Packet
-This packet is an encapsulation for different-sized packets used by the game. To make sure 
+This packet is an encapsulation for different-sized packets used by the game. **REMOVED PADDING INFORMATION (probably should be added)**
+|Type    |Variable name        |Description                                                                                     |
+|--------|---------------------|------------------------------------------------------------------------------------------------|
+|uint32_t|sequence_number      |Can be used to test if the packet number is correct                                             |
+|uint32_t|content_size         |Refers to how large packet content will be                                                      |
+|uint8_t |packet_type          |Notes sub-packet (struct) type within the content                                               |
+|char    |content[content_size]|                                                                                                |
+|uint8_t |checksum             |Calculated by XORing (^=) 00000000 with each byte within this packet from start till content end|
+
+Generic packet rules:
+- If the sequence number reaches the maximum value it starts again from 0.
+- The packet is invalid if the sequence number is lower than previously received (except if it is 0).
+- The packet is invalid if the checksum is wrong.
