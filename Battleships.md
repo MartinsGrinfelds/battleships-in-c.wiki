@@ -1,21 +1,21 @@
-# Battleships
+# About Battleships
 This is a project from 2022. year course "Linux System Programming" at the University of Latvia. As of 2024.06.17 course information is available here: http://selavo.lv/wiki/index.php/LU-LSP-b.
 
 An external Google Docs document contained all the relevant information about the project. Due to this external document's possibility of not being available all the time contents were translated from Latvian to English duplicated and improved. As of writing this external documentation is available here: https://docs.google.com/document/d/1XqkAx5J4dOSoVTudjz1aA2vdwITWPxTh7EdjZ2uq83Q/edit.
 
-## Game Description
+# Game Description
 In this game players move around with their ships and shoot other players' ships.
 
-### Rules
+## Rules
 The game has 3 states/modes "Lobby", "Ship Placement", and "Main Game". Each state is described below. Players can join the game at any moment but those who join after the lobby closes can only watch the ongoing game.
 
-**Lobby**
+### Lobby
 Players join the game and choose their names. After entering a name it is possible to chat with other players using a public chat. When enough players are reached server will choose to switch mode to "Ship Placement".
 
-**Ship Placement**
+### Ship Placement
 Players place their ships on the game map and are divided into teams.
 
-**Main Game**
+### Main Game
 The game has turns when each team can do one action. The server chooses one player from a team that will choose an action to do (move the ship or shoot). The server checks whatever winning conditions are met if so then gives out results.
 
 ### Playing Map
@@ -28,10 +28,10 @@ The game is happening on a two-dimensional map with a maximum size of 255x255. T
 |.. |   |   |   |   |   |
 |YM |   |   |   |   |   |
 
-## Different Objects
+# Different Objects
 This section is about the different objects of the game and their rules. Names/titles or text with multiple words used in the game should have each word starting with a Capital letter.
 
-### Ships
+## Ships
 Ships have different parameters:
 - Speed (how many map units can ship move within one turn).
 - Shooting range.
@@ -41,7 +41,7 @@ On the map ships have specified:
 - Coordinates (ship back x/y).
 - Rotation (around ship back).
 
-**Rotation**
+### Rotation
 |ID|Description|
 |--|-----------|
 |0 |Up         |
@@ -49,7 +49,7 @@ On the map ships have specified:
 |2 |Down       |
 |3 |Left       |
 
-**Ship Types (Objects)**
+### Ship Types (Objects)
 |ID|Name      |Speed|Shooting range   |Length|Description                                               |
 |--|----------|-----|-----------------|------|----------------------------------------------------------|
 |1 |Base Ship |0    |Infinity         |5     |Base Ship has airplanes on-board, limited movement        |
@@ -58,8 +58,7 @@ On the map ships have specified:
 |4 |Small Ship|2    |10               |2     |Faster ship but limited range                             |
 |5 |Fast Boat |5    |0                |1     |Can be used for intelligence of FOW                       |
 
-**Ship Damage**
-
+### Ship Damage
 Byte bitmask flag value (1=damaged, 0=undamaged). Ship segments start from the tail.
 |Value|Description                          |
 |-----|-------------------------------------|
@@ -72,14 +71,14 @@ Byte bitmask flag value (1=damaged, 0=undamaged). Ship segments start from the t
 |2    |Ship 2nd segment damaged             |
 |1    |Ship 1st segment (tail) damaged      |
 
-Ship Rules:
+### Ship Rules
 - Damaged ship cannot move.
 - Ship cannot move into an occupied field.
 
-### Static Objects
+## Static Objects
 Objects that are to fill up the map so that it is not empty.
 
-**Static (Objects)**
+### Static (Objects)
 |ID|Name      |Description                                                  |
 |--|----------|-------------------------------------------------------------|
 |10|Island    |Simple island                                                |
@@ -88,10 +87,10 @@ Objects that are to fill up the map so that it is not empty.
 |13|Missed Hit|Marked square with missed hit **NOT IMPLEMENTED FOR REALISM**|
 |14|Hit Square|Shown as X on the map where the ship is hit                  |
 
-Static object rules:
+### Static object rules:
 - Cannot be destroyed and not affected by hits.
 
-**Other (Objects)**
+## Other (Objects)
 |ID|Name           |Description                                      |
 |--|---------------|-------------------------------------------------|
 |20|Power-Up Mine  |Mine to collect **NOT IMPLEMENTED FOR REALISM**  |
@@ -100,18 +99,18 @@ Static object rules:
 |23|Rocket         |Rocket that is flying                            |
 |24|Airplane       |Airplane launched from base ship                 |
 
-Other rules:
+### Other rules:
 - When buying a power-up it is counted as action.
 
-## Protocole
+# Protocole
 **_Note that when a packet is mentioned it is not an OSI layer 2 packet but rather an array of data received using a TCP connection and how to process it within software._**
 
 After the client makes a TCP connection with the server, the client sends a HELLO packet with the player's name. The server then responds with an ACK packet containing the player ID and team ID. After the ACK packet, the server sends a GAME_INFO packet with relevant info such as map size, power-up names IDs, and power-up prices, how many ships can be placed. If a player joins after the lobby phase then the GAME_STATE packet is also sent.
 
-Packet rules:
+## Technical Info:
 - Numbers are in network byte order (Big-Endian).
 
-### Generic Packet
+## Generic Packet
 This packet is an encapsulation for different-sized packets used by the game. **REMOVED PADDING INFORMATION (probably should be added)**
 |Type    |Variable name        |Description                                                                                        |
 |--------|---------------------|---------------------------------------------------------------------------------------------------|
@@ -121,12 +120,12 @@ This packet is an encapsulation for different-sized packets used by the game. **
 |char    |content[content_size]|Sub-packet                                                                                         |
 |uint8_t |checksum             |Calculated by XORing (^=) 00000000 with each byte within this packet from start till sub-packet end|
 
-Generic packet rules:
+### Generic packet rules:
 - If the sequence number reaches the maximum value it starts again from 0.
 - The packet is invalid if the sequence number is lower than previously received (except if it is 0).
 - The packet is invalid if the checksum is wrong.
 
-### Packet Types
+## Packet Types
 |ID|Packet type |Description                                                                                             |
 |--|------------|--------------------------------------------------------------------------------------------------------|
 |0 |HELLO       |The client asks the server to join the game                                                             |
