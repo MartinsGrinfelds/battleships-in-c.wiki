@@ -148,6 +148,6 @@ This packet is an encapsulation for different-sized packets used by the game. **
 |uint8_t |name_length      |Player name length  |
 |char    |name[name_length]|Player nickname     |
 
-HELLO packet rules:
+### HELLO packet rules:
 - After the client gets a TCP connection to the server it should send this packet that contains the player's chosen name.
 - The max name can be only 30 characters for displaying the name correctly.
