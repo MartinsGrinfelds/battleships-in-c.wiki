@@ -127,18 +127,28 @@ Generic packet rules:
 - The packet is invalid if the checksum is wrong.
 
 ### Packet Types
-|ID|Packet type |Description|
-|--|------------|-----------|
-|0 |HELLO       |The client asks the server to join the game
-|1 |ACK         |Server responds that the player is added successfully
-|2 |MESSAGE     |Textual message either from the player or server
-|3 |LOBBY_STATUS|Information about players joined and their status
-|4 |READY       |
-|5 |START_SETUP |
-|6 |STATE       |
-|7 |YOU_PLACE   |
-|8 |I_PLACE     |
-|9 |START_GAME  |
-|10|YOU_GO      |
-|11|I_GO        |
-|12|END_GAME    |
+|ID|Packet type |Description                                                                                             |
+|--|------------|--------------------------------------------------------------------------------------------------------|
+|0 |HELLO       |The client asks the server to join the game                                                             |
+|1 |ACK         |Server responds that the player is added successfully                                                   |
+|2 |MESSAGE     |Textual message either from the player or server                                                        |
+|3 |LOBBY_STATUS|Information about players joined and their status                                                       |
+|4 |READY       |The client sends the readiness status                                                                   |
+|5 |START_SETUP |The server decides when to start the game and sends the game configuration before starting to send STATE|
+|6 |STATE       |State of the game and information is being sent within the setup and game phases                        |
+|7 |YOU_PLACE   |The server informs the client to place a specific ship                                                  |
+|8 |I_PLACE     |The client sends information about where to place the ship                                              |
+|9 |START_GAME  |After everyone places ships the server sends information about the main game start                      |
+|10|YOU_GO      |The server informs the client that an action can be performed                                           |
+|11|I_GO        |The client informs the server about the performed action                                                |
+|12|END_GAME    |When the server decides that there is a winner this information is sent out                             |
+
+### Packet (0) HELLO
+|Type    |Variable name    |Description         |
+|--------|-----------------|--------------------|
+|uint8_t |name_length      |Player name length  |
+|char    |name[name_length]|Player nickname     |
+
+HELLO packet rules:
+- After the client gets a TCP connection to the server it should send this packet that contains the player's chosen name.
+- The max name can be only 30 characters for displaying the name correctly.
