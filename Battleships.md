@@ -142,7 +142,7 @@ This packet is an encapsulation for different-sized packets used by the game. **
 |11|I_GO        |The client informs the server about the performed action                                                |
 |12|END_GAME    |When the server decides that there is a winner this information is sent out                             |
 
-### Packet (0) HELLO
+## Packet (0) HELLO
 |Type    |Variable name    |Description         |
 |--------|-----------------|--------------------|
 |uint8_t |name_length      |Player name length  |
