@@ -113,15 +113,32 @@ Packet rules:
 
 ### Generic Packet
 This packet is an encapsulation for different-sized packets used by the game. **REMOVED PADDING INFORMATION (probably should be added)**
-|Type    |Variable name        |Description                                                                                     |
-|--------|---------------------|------------------------------------------------------------------------------------------------|
-|uint32_t|sequence_number      |Can be used to test if the packet number is correct                                             |
-|uint32_t|content_size         |Refers to how large packet content will be                                                      |
-|uint8_t |packet_type          |Notes sub-packet (struct) type within the content                                               |
-|char    |content[content_size]|                                                                                                |
-|uint8_t |checksum             |Calculated by XORing (^=) 00000000 with each byte within this packet from start till content end|
+|Type    |Variable name        |Description                                                                                        |
+|--------|---------------------|---------------------------------------------------------------------------------------------------|
+|uint32_t|sequence_number      |Can be used to test if the packet number is correct                                                |
+|uint32_t|content_size         |Refers to how large packet content will be                                                         |
+|uint8_t |packet_type_id       |Notes sub-packet (struct) type within the content                                                  |
+|char    |content[content_size]|Sub-packet                                                                                         |
+|uint8_t |checksum             |Calculated by XORing (^=) 00000000 with each byte within this packet from start till sub-packet end|
 
 Generic packet rules:
 - If the sequence number reaches the maximum value it starts again from 0.
 - The packet is invalid if the sequence number is lower than previously received (except if it is 0).
 - The packet is invalid if the checksum is wrong.
+
+### Packet Types
+|ID|Packet type |Description|
+|--|------------|-----------|
+|0 |HELLO       |The client asks the server to join the game
+|1 |ACK         |Server responds that the player is added successfully
+|2 |MESSAGE     |Textual message either from the player or server
+|3 |LOBBY_STATUS|Information about players joined and their status
+|4 |READY       |
+|5 |START_SETUP |
+|6 |STATE       |
+|7 |YOU_PLACE   |
+|8 |I_PLACE     |
+|9 |START_GAME  |
+|10|YOU_GO      |
+|11|I_GO        |
+|12|END_GAME    |
