@@ -151,3 +151,12 @@ This packet is an encapsulation for different-sized packets used by the game. **
 ### HELLO packet rules:
 - After the client gets a TCP connection to the server it should send this packet that contains the player's chosen name.
 - The max name can be only 30 characters for displaying the name correctly.
+
+## Packet (1) ACK
+|Type.  |Variable name|Description     |
+|-------|-------------|----------------|
+|uint8_t|player_id    |Unique player ID|
+|uint8_t|team_id      |Player team ID  |
+
+### ACK packet rules:
+- 
