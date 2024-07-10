@@ -159,4 +159,8 @@ This packet is an encapsulation for different-sized packets used by the game. **
 |uint8_t|team_id      |Player team ID  |
 
 ### ACK packet rules:
-- 
+- Server sends client unique player ID.
+- Server sends client team ID based on player count in each team.
+- If a player joins too late or the server is full then the team ID is 0 and the player is an observer.
+- If player_id is 0 then the connection failed.
+
