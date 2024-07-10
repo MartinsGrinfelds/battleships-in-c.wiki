@@ -87,7 +87,7 @@ Objects that are to fill up the map so that it is not empty.
 |13|Missed Hit|Marked square with missed hit **NOT IMPLEMENTED FOR REALISM**|
 |14|Hit Square|Shown as X on the map where the ship is hit                  |
 
-### Static object rules:
+### Static object rules
 - Cannot be destroyed and not affected by hits.
 
 ## Other (Objects)
@@ -99,7 +99,7 @@ Objects that are to fill up the map so that it is not empty.
 |23|Rocket         |Rocket that is flying                            |
 |24|Airplane       |Airplane launched from base ship                 |
 
-### Other rules:
+### Other rules
 - When buying a power-up it is counted as action.
 
 # Protocole
@@ -107,8 +107,10 @@ Objects that are to fill up the map so that it is not empty.
 
 After the client makes a TCP connection with the server, the client sends a HELLO packet with the player's name. The server then responds with an ACK packet containing the player ID and team ID. After the ACK packet, the server sends a GAME_INFO packet with relevant info such as map size, power-up names IDs, and power-up prices, how many ships can be placed. If a player joins after the lobby phase then the GAME_STATE packet is also sent.
 
-## Technical Info:
+## Technical Info
 - Numbers are in network byte order (Big-Endian).
+- Length of some content doesn't include character \0 at the end of content.
+- After printable or string-type content we must ensure that there is binary zero at the end \0.
 
 ## Generic Packet
 This packet is an encapsulation for different-sized packets used by the game. **REMOVED PADDING INFORMATION (probably should be added)**
@@ -120,7 +122,7 @@ This packet is an encapsulation for different-sized packets used by the game. **
 |char    |content[content_size]|Sub-packet                                                                                         |
 |uint8_t |checksum             |Calculated by XORing (^=) 00000000 with each byte within this packet from start till sub-packet end|
 
-### Generic packet rules:
+### Generic packet rules
 - If the sequence number reaches the maximum value it starts again from 0.
 - The packet is invalid if the sequence number is lower than previously received (except if it is 0).
 - The packet is invalid if the checksum is wrong.
@@ -148,19 +150,65 @@ This packet is an encapsulation for different-sized packets used by the game. **
 |uint8_t |name_length      |Player name length  |
 |char    |name[name_length]|Player nickname     |
 
-### HELLO packet rules:
+### HELLO packet rules
 - After the client gets a TCP connection to the server it should send this packet that contains the player's chosen name.
 - The max name can be only 30 characters for displaying the name correctly.
 
 ## Packet (1) ACK
-|Type.  |Variable name|Description     |
+|Type   |Variable name|Description     |
 |-------|-------------|----------------|
 |uint8_t|player_id    |Unique player ID|
 |uint8_t|team_id      |Player team ID  |
 
-### ACK packet rules:
+### ACK packet rules
 - Server sends client unique player ID.
 - Server sends client team ID based on player count in each team.
 - If a player joins too late or the server is full then the team ID is 0 and the player is an observer.
 - If player_id is 0 then the connection failed.
 
+## Packet (2) MESSAGE
+|Type   |Variable name          |Description     |
+|-------|-----------------------|----------------|
+|uint8_t|message_type           |Type of message |
+|uint8_t|sender_id              |Sender ID       |
+|uint8_t|receiver_id            |Receiver ID     |
+|uint8_t|message_length         |Message length  |
+|char   |message[message_length]|Message         |
+
+|Message type|Description                                                                                 |
+|------------|--------------------------------------------------------------------------------------------|
+|0           |Global system messages                                                                      |
+|1           |Player sent message                                                                         |
+|2           |Timer message. How much till the game ends                                                  |
+|3           |Message of a player status. Hits in target, hits missed, points, available options/power-ups|
+
+### MESSAGE packet rules
+- If the sender ID is 0 that means that the sender is the server.
+- If the receiver ID is 0 then the message is for everyone.
+- The server needs to process messages accordingly.
+- Different message types should be shown according to UI.
+
+## Packet (3) LOBBY_STATUS
+|Type   |Variable name          |Description     |
+|-------|-----------------------|----------------|
+|uint8_t|player_count           |Player count    |
+|LPlayer|players[player_count]  |Players in lobby|
+
+### LPlayer
+|Type   |Variable name                  |Description       |
+|-------|-------------------------------|------------------|
+|uint8_t|player_id                      |Player ID         |
+|uint8_t|team_id                        |Team ID           |
+|uint8_t|player_status                  |Player status     |
+|uint8_t|player_name_length             |Player name length|
+|char   |player_name[player_name_length]|Player name       |
+
+## Packet (4) READY
+## Packet (5) START_SETUP
+## Packet (6) STATE
+## Packet (7) YOU_PLACE
+## Packet (8) I_PLACE
+## Packet (9) START_GAME
+## Packet (10) YOU_GO
+## Packet (11) I_GO
+## Packet (12) END_GAME
