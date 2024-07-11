@@ -203,8 +203,29 @@ This packet is an encapsulation for different-sized packets used by the game. **
 |uint8_t|player_name_length             |Player name length|
 |char   |player_name[player_name_length]|Player name       |
 
+### LOBBY_STATUS packet rules
+- Regular update message.
+- Player status of 0 means "not ready" while 1 "ready".
+
 ## Packet (4) READY
+|Type   |Variable name|Description        |
+|-------|-------------|-------------------|
+|uint8_t|player_id    |Player ID          |
+|uint8_t|player_status|Players status code|
+
+### READY packet rules
+- Player informs about status.
+- This is used within lobby.
+
 ## Packet (5) START_SETUP
+|Type   |Variable name|Description        |
+|-------|-------------|-------------------|
+|uint8_t|map_width    |Width units of map |
+|uint8_t|map_height   |Height units of map|
+
+### START_SETUP packet rules
+- Server informs players about map size.
+
 ## Packet (6) STATE
 ## Packet (7) YOU_PLACE
 ## Packet (8) I_PLACE
