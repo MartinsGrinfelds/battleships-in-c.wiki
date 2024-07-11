@@ -111,6 +111,7 @@ After the client makes a TCP connection with the server, the client sends a HELL
 - Numbers are in network byte order (Big-Endian).
 - Length of some content doesn't include character \0 at the end of content.
 - After printable or string-type content we must ensure that there is binary zero at the end \0.
+- Player status 0 means "not ready" while 1 is "ready".
 
 ## Generic Packet
 This packet is an encapsulation for different-sized packets used by the game. **REMOVED PADDING INFORMATION (probably should be added)**
@@ -192,9 +193,9 @@ This packet is an encapsulation for different-sized packets used by the game. **
 |Type   |Variable name          |Description     |
 |-------|-----------------------|----------------|
 |uint8_t|player_count           |Player count    |
-|LPlayer|players[player_count]  |Players in lobby|
+|Player|players[player_count]  |Players in lobby|
 
-### LPlayer
+### Player
 |Type   |Variable name                  |Description       |
 |-------|-------------------------------|------------------|
 |uint8_t|player_id                      |Player ID         |
@@ -205,7 +206,6 @@ This packet is an encapsulation for different-sized packets used by the game. **
 
 ### LOBBY_STATUS packet rules
 - Regular update message.
-- Player status of 0 means "not ready" while 1 "ready".
 
 ## Packet (4) READY
 |Type   |Variable name|Description        |
@@ -215,7 +215,7 @@ This packet is an encapsulation for different-sized packets used by the game. **
 
 ### READY packet rules
 - Player informs about status.
-- This is used within lobby.
+- This is used within the lobby.
 
 ## Packet (5) START_SETUP
 |Type   |Variable name|Description        |
@@ -227,6 +227,17 @@ This packet is an encapsulation for different-sized packets used by the game. **
 - Server informs players about map size.
 
 ## Packet (6) STATE
+|Type   |Variable name|Description        |
+|-------|-------------|-------------------|
+|uint8_t|map_width    |Width units of map |
+|uint8_t|map_height   |Height units of map|
+|uint8_t|map[map_width*map_height]|
+|uint8_t|ship_count
+|Ship   |
+|uint8_t|player_count
+|Player|
+
+
 ## Packet (7) YOU_PLACE
 ## Packet (8) I_PLACE
 ## Packet (9) START_GAME
