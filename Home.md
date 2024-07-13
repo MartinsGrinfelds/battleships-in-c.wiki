@@ -7,7 +7,7 @@ An external Google Docs document contained all the relevant information about th
 In this game players move around with their ships and shoot other players' ships.
 
 ## Rules
-The game has 3 states/modes "Lobby", "Ship Placement", and "Main Game". Each state is described below. Players can join the game at any moment but those who join after the lobby closes can only watch the ongoing game.
+The game has 3 states "Lobby", "Ship Placement", and "Main Game". Each state is described below. Players can join the game at any moment but those who join after the lobby closes can only watch the ongoing game.
 
 ### Lobby
 Players join the game and choose their names. After entering a name it is possible to chat with other players using a public chat. When enough players are reached server will choose to switch mode to "Ship Placement".
@@ -90,13 +90,13 @@ Objects that are to fill up the map so that it is not empty.
 ### Static object rules
 - Cannot be destroyed and not affected by hits.
 
-## Other (Objects)
+## Action (Objects)
 |ID|Name           |Description                                      |
 |--|---------------|-------------------------------------------------|
-|20|Power-Up Mine  |Mine to collect **NOT IMPLEMENTED FOR REALISM**  |
-|21|Mine           |Mine in sea                                      |
-|22|Power-Up Rocket|Rocket to collect **NOT IMPLEMENTED FOR REALISM**|
-|23|Rocket         |Rocket that is flying                            |
+|20|Mine           |Mine in sea                                      |
+|21|Power-Up Mine  |Mine to buy/collect                              |
+|22|Rocket         |Rocket that is flying                            |
+|23|Power-Up Rocket|Rocket to buy/collect                            |
 |24|Airplane       |Airplane launched from base ship                 |
 
 ### Other rules
@@ -111,7 +111,28 @@ After the client makes a TCP connection with the server, the client sends a HELL
 - Numbers are in network byte order (Big-Endian).
 - Length of some content doesn't include character \0 at the end of content.
 - After printable or string-type content we must ensure that there is binary zero at the end \0.
+- Regular update messages are sent out multiple times a second.
 - Player status 0 means "not ready" while 1 is "ready".
+
+## Structures Used By Packets
+### Player
+|Type   |Variable name                  |Description       |
+|-------|-------------------------------|------------------|
+|uint8_t|player_id                      |Player ID         |
+|uint8_t|team_id                        |Team ID           |
+|uint8_t|player_status                  |Player status     |
+|uint8_t|player_name_length             |Player name length|
+|char   |player_name[player_name_length]|Player name       |
+
+### Ship
+|Type   |Variable name|Description           |
+|-------|-------------|----------------------|
+|uint8_t|ship_type    |Type of the ship      |
+|uint8_t|tail_x       |Ship tail x coordinate|
+|uint8_t|tail_y       |Ship tail y coordinate|
+|uint8_t|rotation     |Ship rotation         |
+|uint8_t|team_id      |Team ID               |
+|uint8_t|damage       |Ship damage           |
 
 ## Generic Packet
 This packet is an encapsulation for different-sized packets used by the game. **REMOVED PADDING INFORMATION (probably should be added)**
@@ -129,21 +150,20 @@ This packet is an encapsulation for different-sized packets used by the game. **
 - The packet is invalid if the checksum is wrong.
 
 ## Packet Types
-|ID|Packet type |Description                                                                                             |
-|--|------------|--------------------------------------------------------------------------------------------------------|
-|0 |HELLO       |The client asks the server to join the game                                                             |
-|1 |ACK         |Server responds that the player is added successfully                                                   |
-|2 |MESSAGE     |Textual message either from the player or server                                                        |
-|3 |LOBBY_STATUS|Information about players joined and their status                                                       |
-|4 |READY       |The client sends the readiness status                                                                   |
-|5 |START_SETUP |The server decides when to start the game and sends the game configuration before starting to send STATE|
-|6 |STATE       |State of the game and information is being sent within the setup and game phases                        |
-|7 |YOU_PLACE   |The server informs the client to place a specific ship                                                  |
-|8 |I_PLACE     |The client sends information about where to place the ship                                              |
-|9 |START_GAME  |After everyone places ships the server sends information about the main game start                      |
-|10|YOU_GO      |The server informs the client that an action can be performed                                           |
-|11|I_GO        |The client informs the server about the performed action                                                |
-|12|END_GAME    |When the server decides that there is a winner this information is sent out                             |
+|ID|Packet type |Description                                                                            |
+|--|------------|---------------------------------------------------------------------------------------|
+|0 |HELLO       |The client asks the server to join the game                                            |
+|1 |ACK         |Server responds that the player is added successfully                                  |
+|2 |MESSAGE     |Textual message either from the player or server                                       |
+|3 |LOBBY_STATUS|Information about players joined and their status                                      |
+|4 |READY       |The client sends the readiness status                                                  |
+|5 |STATUS      |The server decides when to change game status either to "Ship Placement" or "Main Game"|
+|6 |STATE       |State of the game and information is being sent within the setup and game phases       |
+|7 |YOU_PLACE   |The server informs the client to place a specific ship                                 |
+|8 |I_PLACE     |The client sends information about where to place the ship                             |
+|9 |YOU_GO      |The server informs the client that an action can be performed                          |
+|10|I_GO        |The client informs the server about the performed action                               |
+|11|END_GAME    |When the server decides that there is a winner this information is sent out            |
 
 ## Packet (0) HELLO
 |Type    |Variable name    |Description         |
@@ -184,7 +204,7 @@ This packet is an encapsulation for different-sized packets used by the game. **
 |3           |Message of a player status. Hits in target, hits missed, points, available options/power-ups|
 
 ### MESSAGE packet rules
-- If the sender ID is 0 that means that the sender is the server.
+- If the sender ID is 0, the sender is the server.
 - If the receiver ID is 0 then the message is for everyone.
 - The server needs to process messages accordingly.
 - Different message types should be shown according to UI.
@@ -193,16 +213,7 @@ This packet is an encapsulation for different-sized packets used by the game. **
 |Type   |Variable name          |Description     |
 |-------|-----------------------|----------------|
 |uint8_t|player_count           |Player count    |
-|Player|players[player_count]  |Players in lobby|
-
-### Player
-|Type   |Variable name                  |Description       |
-|-------|-------------------------------|------------------|
-|uint8_t|player_id                      |Player ID         |
-|uint8_t|team_id                        |Team ID           |
-|uint8_t|player_status                  |Player status     |
-|uint8_t|player_name_length             |Player name length|
-|char   |player_name[player_name_length]|Player name       |
+|Player |players[player_count]  |Players in lobby|
 
 ### LOBBY_STATUS packet rules
 - Regular update message.
@@ -217,30 +228,62 @@ This packet is an encapsulation for different-sized packets used by the game. **
 - Player informs about status.
 - This is used within the lobby.
 
-## Packet (5) START_SETUP
+## Packet (5) STATUS
 |Type   |Variable name|Description        |
 |-------|-------------|-------------------|
 |uint8_t|map_width    |Width units of map |
 |uint8_t|map_height   |Height units of map|
+|uint8_t|status       |Game status        |
 
-### START_SETUP packet rules
-- Server informs players about map size.
+### STATUS packet rules
+- Server informs players about the game status change.
+- 0=Lobby, 1=Ship Placement, 2=Main Game.
 
 ## Packet (6) STATE
-|Type   |Variable name|Description        |
-|-------|-------------|-------------------|
-|uint8_t|map_width    |Width units of map |
-|uint8_t|map_height   |Height units of map|
-|uint8_t|map[map_width*map_height]|
-|uint8_t|ship_count
-|Ship   |
-|uint8_t|player_count
-|Player|
-
+|Type   |Variable name            |Description        |
+|-------|-------------------------|-------------------|
+|uint8_t|map_width                |Width units of map |
+|uint8_t|map_height               |Height units of map|
+|uint8_t|map[map_width*map_height]|Map to display     |
+|uint8_t|ship_count               |Alive ship count   |
+|Ship   |ships[ship_count]        |Alive ships        |
+|uint8_t|player_count             |Player count       |
+|Player |players[player_count]    |Players in game    |
 
 ## Packet (7) YOU_PLACE
+|Type   |Variable name|Description|
+|-------|-------------|-----------|
+|uint8_t|player_id    |Player ID  |
+|uint8_t|ship_type    |Ship type  |
+
+### YOU_PLACE packet rules
+- Server informs a player to place a ship.
+
 ## Packet (8) I_PLACE
-## Packet (9) START_GAME
-## Packet (10) YOU_GO
-## Packet (11) I_GO
-## Packet (12) END_GAME
+**This packet uses Ship struct with damage=0**
+
+## Packet (9) YOU_GO
+**This packet uses Ship struct**
+
+### YOU_GO rules
+- Server informs a player which ship can be moved.
+- If there is damage, the ship cannot be moved but only used for shooting.
+
+## Packet (10) I_GO
+|Type   |Variable name|Description                               |
+|-------|-------------|------------------------------------------|
+|uint8_t|player_id    |Player ID                                 |
+|uint8_t|action       |Action that is either rotation or gun type|
+|uint8_t|x            |Coordinate X to affect                    |
+|uint8_t|y            |Coordinate Y to affect                    |
+
+### I_GO rules
+- The server has to validate the action.
+- The Rotation table corresponds to a specific movement.
+- Action (Objects) table defines other possible actions.
+
+## Packet (11) END_GAME
+|Type   |Variable name |Description                               |
+|-------|--------------|------------------------------------------|
+|uint8_t|winner_id     |Winner player ID                          |
+|uint8_t|winner_team_id|Winner team ID                            |
