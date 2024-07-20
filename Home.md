@@ -135,14 +135,14 @@ After the client makes a TCP connection with the server, the client sends a HELL
 |uint8_t|damage       |Ship damage           |
 
 ## Generic Packet
-This packet is an encapsulation for different-sized packets used by the game. **REMOVED PADDING INFORMATION (probably should be added)**
-|Type    |Variable name        |Description                                                                                        |
-|--------|---------------------|---------------------------------------------------------------------------------------------------|
-|uint32_t|sequence_number      |Can be used to test if the packet number is correct                                                |
-|uint32_t|content_size         |Refers to how large packet content will be                                                         |
-|uint8_t |packet_type_id       |Notes sub-packet (struct) type within the content                                                  |
-|char    |content[content_size]|Sub-packet                                                                                         |
-|uint8_t |checksum             |Calculated by XORing (^=) 00000000 with each byte within this packet from start till sub-packet end|
+This packet is an encapsulation for different-sized packets used by the game. The variable structure is used to reduce architecture empty padding.
+|Type    |Variable name        |Description                                                                                                          |
+|--------|---------------------|---------------------------------------------------------------------------------------------------------------------|
+|uint32_t|sequence_number      |Can be used to test if the packet number is correct                                                                  |
+|uint32_t|content_size         |Refers to how large packet content will be                                                                           |
+|uint8_t |packet_type_id       |Notes sub-packet (struct) type within the content                                                                    |
+|uint8_t |checksum             |Calculated by XORing (^=) 00000000 with each byte within this packet from start till sub-packet end (except checksum)|
+|char    |content[content_size]|Sub-packet                                                                                                           |
 
 ### Generic packet rules
 - If the sequence number reaches the maximum value it starts again from 0.
