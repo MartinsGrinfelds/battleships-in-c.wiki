@@ -3,14 +3,30 @@ This is a project from 2022. year course "Linux System Programming" at the Unive
 
 An external Google Docs document contained all the relevant information about the project. Due to this external document's possibility of not being available all the time contents were translated from Latvian to English duplicated and improved. As of writing this external documentation is available here: https://docs.google.com/document/d/1XqkAx5J4dOSoVTudjz1aA2vdwITWPxTh7EdjZ2uq83Q/edit.
 
-# Game Description
-In this game players move around with their ships and shoot other players' ships.
+**This documentation is a one-pager. Everything about functionality should be here. Each functionality will have an ID to relate it to code and task tickets.**
 
-## Rules
-The game has 3 states "Lobby", "Ship Placement", and "Main Game". Each state is described below. Players can join the game at any moment but those who join after the lobby closes can only watch the ongoing game.
+## ID Format
+
+Format: CAT-XXXX
+* CAT: A four-letter abbreviation that represents a broader category of functionality within the code:
+  * DATA: For anything related to data structures, storage, or data manipulation.
+  * LOGC: For core logic, algorithms, and processing.
+  * INTR: For user interactions, input handling, and UI elements.
+  * OTHR: For other things that don’t fit a specific category (**USE RARE**).
+* XXXX: A unique four-digit number. This number should be unique across **all** categories.
+
+# Game Description
+In this game players move around with their ships and shoot other players' ships. The game has 3 states "Lobby", "Ship Placement", and "Main Game". Each state is described below. Players can join the game at any moment but those who join after the lobby closes can only watch the ongoing game.
 
 ### Lobby
-Players join the game and choose their names. After entering a name it is possible to chat with other players using a public chat. When enough players are reached server will choose to switch mode to "Ship Placement".
+1. Players join the game and choose their names. (INTR-0000)
+   - The player cannot register with a name that is already registered. (LOGC-0001)
+2. After entering a name it is possible to chat with other players using a public chat. (INTR-0002)
+   1. The player can choose the recipient from a list of all players. (INTR-0003)
+   2. After choosing receipant player can enter and send a message. (INTR-0004)
+   3. The recipient sees the sender and message. (INTR-0005)
+3. When enough players are reached server will choose to switch mode to "Ship Placement". (LOGC-0006)
+   1. The server waits for 30 seconds after players have joined before starting the next stage. A new player resets the timer. (LOGC-0007)
 
 ### Ship Placement
 Players place their ships on the game map and are divided into teams.
