@@ -19,14 +19,14 @@ Format: CAT-XXXX
 In this game players move around with their ships and shoot other players' ships. The game has 3 states "Lobby", "Ship Placement", and "Main Game". Each state is described below. Players can join the game at any moment but those who join after the lobby closes can only watch the ongoing game.
 
 ### Lobby
-1. Players join the game and choose their names. (INTR-0000)
-   - The player cannot register with a name that is already registered. (LOGC-0001)
-2. After entering a name it is possible to chat with other players using a public chat. (INTR-0002)
-   1. The player can choose the recipient from a list of all players. (INTR-0003)
-   2. After choosing receipant player can enter and send a message. (INTR-0004)
-   3. The recipient sees the sender and message. (INTR-0005)
-3. When enough players are reached server will choose to switch mode to "Ship Placement". (LOGC-0006)
-   1. The server waits for 30 seconds after players have joined before starting the next stage. A new player resets the timer. (LOGC-0007)
+1. Players join the game and choose their names. (**_INTR-0000_**)
+   - The player cannot register with a name that is already registered. (**_LOGC-0001_**)
+2. After entering a name it is possible to chat with other players using a public chat. (**_INTR-0002_**)
+   1. The player can choose the recipient from a list of all players. (**_INTR-0003_**)
+   2. After choosing receipant player can enter and send a message. (**_INTR-0004_**)
+   3. The recipient sees the sender and message. (**_INTR-0005_**)
+3. When enough players are reached server will choose to switch mode to "Ship Placement". (**_LOGC-0006_**)
+   1. The server waits for 30 seconds after players have joined before starting the next stage. A new player resets the timer. (**_LOGC-0007_**)
 
 ### Ship Placement
 Players place their ships on the game map and are divided into teams.
