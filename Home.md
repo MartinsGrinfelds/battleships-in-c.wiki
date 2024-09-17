@@ -23,16 +23,25 @@ In this game players move around with their ships and shoot other players' ships
    - The player cannot register with a name that is already registered. (**_LOGC-0001_**)
 2. After entering a name it is possible to chat with other players using a public chat. (**_INTR-0002_**)
    1. The player can choose the recipient from a list of all players. (**_INTR-0003_**)
-   2. After choosing receipant player can enter and send a message. (**_INTR-0004_**)
+   2. After choosing the recipient, the player can enter and send a message. (**_INTR-0004_**)
    3. The recipient sees the sender and message. (**_INTR-0005_**)
-3. When enough players are reached server will choose to switch mode to "Ship Placement". (**_LOGC-0006_**)
+3. When enough players are reached, the server will switch to "Ship Placement" mode. (**_LOGC-0006_**)
    1. The server waits for 30 seconds after players have joined before starting the next stage. A new player resets the timer. (**_LOGC-0007_**)
 
 ### Ship Placement
-Players place their ships on the game map and are divided into teams.
+1. The player receives a notification to place a ship. (**_INTR-0008_**)
+   1. The player clicks on the map grid and the ship location appears on the map. (**_INTR-0009_**)
+   2. The player can rotate the ship by pressing the button 'R'. The player can confirm the ship location with ENTER. (**_INTR-0010_**)
+2. After everyone placed ships server proceeds to the "Main Game" phase. (**_LOGC-0011_**)
 
-### Main Game
-The game has turns when each team can do one action. The server chooses one player from a team that will choose an action to do (move the ship or shoot). The server checks whatever winning conditions are met if so then gives out results.
+### Main Game (OMG kā es šito gribu LIVE mode taisīt, nevis turn-based)
+1. The game happens in turns. Each turn a player from a different team will act. If there are multiple players in team second player will have to wait till one round of teams has done moves. (**_LOGC-0012_**)
+2. Active player receives a notification to do a move. (**_INTR-0013_**)
+   1. The player can choose a ship with Numpad. When pressing ENTER confirms the selection. (**_INTR-0014_**)
+   2. The player can move with a ship within range by arrow keys. The ship can move a square if pointed same direction as the clicked arrow. The ship can turn by 90 degrees but cannot move by 180 degrees. One turn costs a move. (**_INTR-0015_**)
+   3. The player can click on the square to shoot if the square is in range and there is a move left. (**_INTR-0016_**)
+   4. The player can end the turn by pressing ENTER. (**_INTR-0017_**)
+3. The game ends when 150 turns have passed or only one team ships are left in the game. (**_LOGC-0018_**)
 
 ### Playing Map
 The game is happening on a two-dimensional map with a maximum size of 255x255. The map can consist of ships, islands, and mines.
@@ -121,7 +130,7 @@ Objects that are to fill up the map so that it is not empty.
 # Protocole
 **_Note that when a packet is mentioned it is not an OSI layer 2 packet but rather an array of data received using a TCP connection and how to process it within software._**
 
-After the client makes a TCP connection with the server, the client sends a HELLO packet with the player's name. The server then responds with an ACK packet containing the player ID and team ID. After the ACK packet, the server sends a GAME_INFO packet with relevant info such as map size, power-up names IDs, and power-up prices, how many ships can be placed. If a player joins after the lobby phase then the GAME_STATE packet is also sent.
+- When the client makes a TCP connection with the server, the client sends a HELLO packet with the player's name. The server then responds with an ACK packet containing the player ID and team ID. The client then waits for the next packets. (**_INTR-0000_**)
 
 ## Technical Info
 - Numbers are in network byte order (Big-Endian).
