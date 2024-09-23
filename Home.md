@@ -45,6 +45,7 @@ In this game players move around with their ships and shoot other players' ships
 
 # Different Assumptions (not-functional)
 - Although a map is a 2D array of data it is important NOT to send information about empty squares over the network as that would be a waste of bandwidth and processing power.
+
 |Y\X|X0 |X1 |X2 |.. |XN |
 |---|---|---|---|---|---|
 |Y0 |   |   |   |   |   |
@@ -57,6 +58,9 @@ In this game players move around with their ships and shoot other players' ships
 - After printable or string-type content we must ensure that there is binary zero at the end \0.
 - Regular update messages are sent out 1 time a second.
 - Player status 0 means "not ready" while 1 is "ready".
+- If the sequence number reaches the maximum value it starts again from 0.
+- The packet is invalid if the sequence number is lower than previously received (except if it is 0).
+- The packet is invalid if the checksum is wrong.
 
 # TEMP SECTION
 ### Object Types (object_type)
@@ -153,16 +157,6 @@ Byte bitmask flag value (1=damaged, 0=undamaged). Ship segments start from the t
 |uint8_t|player_name_length             |Player name length|
 |char   |player_name[player_name_length]|Player name       |
 
-### Ship
-|Type   |Variable name|Description           |
-|-------|-------------|----------------------|
-|uint8_t|ship_type    |Type of the ship      |
-|uint8_t|tail_x       |Ship tail x coordinate|
-|uint8_t|tail_y       |Ship tail y coordinate|
-|uint8_t|rotation     |Ship rotation         |
-|uint8_t|team_id      |Team ID               |
-|uint8_t|damage       |Ship damage           |
-
 ## Generic Packet
 This packet is an encapsulation for different-sized packets used by the game. The variable structure is used to reduce architecture empty padding.
 |Type    |Variable name        |Description                                                                                                          |
@@ -172,11 +166,6 @@ This packet is an encapsulation for different-sized packets used by the game. Th
 |uint8_t |packet_type_id       |Notes sub-packet (struct) type within the content                                                                    |
 |uint8_t |checksum             |Calculated by XORing (^=) 00000000 with each byte within this packet from start till sub-packet end (except checksum)|
 |char    |content[content_size]|Sub-packet                                                                                                           |
-
-### Generic packet rules
-- If the sequence number reaches the maximum value it starts again from 0.
-- The packet is invalid if the sequence number is lower than previously received (except if it is 0).
-- The packet is invalid if the checksum is wrong.
 
 ## Packet Types
 |ID|Packet type |Description                                                                            |
