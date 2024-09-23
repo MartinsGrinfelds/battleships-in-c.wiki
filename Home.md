@@ -18,7 +18,7 @@ Format: CAT-XXXX
 # Game Description
 In this game players move around with their ships and shoot other players' ships. The game has 3 states "Lobby", "Ship Placement", and "Main Game". Each state is described below. Players can join the game at any moment but those who join after the lobby closes can only watch the ongoing game.
 
-### Lobby
+## Lobby
 1. Players join the game and choose their names. (**_INTR-0000_**)
    - The player cannot register with a name that is already registered. (**_LOGC-0001_**)
 2. After entering a name it is possible to chat with other players using a public chat. (**_INTR-0002_**)
@@ -28,13 +28,13 @@ In this game players move around with their ships and shoot other players' ships
 3. When enough players are reached, the server will switch to "Ship Placement" mode. (**_LOGC-0006_**)
    1. The server waits for 30 seconds after players have joined before starting the next stage. A new player resets the timer. (**_LOGC-0007_**)
 
-### Ship Placement
+## Ship Placement
 1. The player receives a notification to place a ship. (**_INTR-0008_**)
    1. The player clicks on the map grid and the ship location appears on the map. (**_INTR-0009_**)
    2. The player can rotate the ship by pressing the button 'R'. The player can confirm the ship location with ENTER. (**_INTR-0010_**)
 2. After everyone placed ships server proceeds to the "Main Game" phase. (**_LOGC-0011_**)
 
-### Main Game (OMG kā es šito gribu LIVE mode taisīt, nevis turn-based)
+## Main Game (OMG kā es šito gribu LIVE mode taisīt, nevis turn-based)
 1. The game happens in turns. Each turn a player from a different team will act. If there are multiple players in team second player will have to wait till one round of teams has done moves. (**_LOGC-0012_**)
 2. Active player receives a notification to do a move. (**_INTR-0013_**)
    1. The player can choose a ship with Numpad. When pressing ENTER confirms the selection. (**_INTR-0014_**)
@@ -43,18 +43,30 @@ In this game players move around with their ships and shoot other players' ships
    4. The player can end the turn by pressing ENTER. (**_INTR-0017_**)
 3. The game ends when 150 turns have passed or only one team ships are left in the game. (**_LOGC-0018_**)
 
-### Playing Map
-The game is happening on a two-dimensional map with a maximum size of 255x255. The map can consist of ships, islands, and mines.
-
+# Different Assumptions (not-functional)
+- Although a map is a 2D array of data it is important NOT to send information about empty squares over the network as that would be a waste of bandwidth and processing power.
 |Y\X|X0 |X1 |X2 |.. |XN |
 |---|---|---|---|---|---|
 |Y0 |   |   |   |   |   |
 |Y1 |   |   |   |   |   |
 |.. |   |   |   |   |   |
 |YM |   |   |   |   |   |
+- Names/titles or text with multiple words used in the game should have each word starting with a Capital letter.
+- Numbers are in network byte order (Big-Endian).
+- Length of some content doesn't include character \0 at the end of content.
+- After printable or string-type content we must ensure that there is binary zero at the end \0.
+- Regular update messages are sent out 1 time a second.
+- Player status 0 means "not ready" while 1 is "ready".
 
-# Different Objects
-This section is about the different objects of the game and their rules. Names/titles or text with multiple words used in the game should have each word starting with a Capital letter.
+# TEMP SECTION
+### Object Types (object_type)
+|ID|Name      |Speed|Shooting range   |Length|Description                                               |
+|--|----------|-----|-----------------|------|----------------------------------------------------------|
+|1 |Base Ship |0    |Infinity         |5     |Base Ship has airplanes on-board, limited movement        |
+|2 |Battleship|1    |25               |4     |Large and slow, can shoot far away                        |
+|3 |Submarine |3    |Infinity Straight|3     |Submarine can shoot torpedos in any direction but straight|
+|4 |Small Ship|2    |10               |2     |Faster ship but limited range                             |
+|5 |Fast Boat |5    |0                |1     |Can be used for intelligence of FOW                       |
 
 ## Ships
 Ships have different parameters:
@@ -66,7 +78,46 @@ On the map ships have specified:
 - Coordinates (ship back x/y).
 - Rotation (around ship back).
 
-### Rotation
+### Ship Rules
+- Damaged ship cannot move.
+- Ship cannot move into an occupied field.
+
+### Other rules
+- When buying a power-up it is counted as action.
+
+# Data Storage
+## Map Objects (**_DATA-0019_**)
+|Type   |Variable name|Description       |
+|-------|-------------|------------------|
+|uint8_t|object_type  |Type of object    |
+|uint8_t|x            |X coordinate      |
+|uint8_t|y            |Y coordinate      |
+|uint8_t|rotation     |Object rotation   |
+|uint8_t|team_id      |Object owner ID   |
+|uint8_t|info         |Ship damage       |
+
+### Object Types (object_type)
+|ID|Name           |Description                                                  |
+|--|---------------|-------------------------------------------------------------|
+|1 |Base Ship      |Base Ship has airplanes on board, limited movement           |
+|2 |Battleship     |Large and slow, can shoot far away                           |
+|3 |Submarine      |Submarine can shoot torpedos in any direction but straight   |
+|4 |Small Ship     |Faster ship but limited range                                |
+|5 |Fast Boat      |Can be used for the intelligence of FOW                      |
+|..|..             |..                                                           |
+|10|Island         |Simple island                                                |
+|11|Rocks          |Rocks in sea                                                 |
+|12|Fish           |Big fish **NOT IMPLEMENTED FOR REALISM**                     |
+|13|Missed Hit     |Marked square with missed hit **NOT IMPLEMENTED FOR REALISM**|
+|14|Hit Square     |Shown as X on the map where the ship is hit                  |
+|..|..             |..                                                           |
+|20|Mine           |Mine in sea                                                  |
+|21|Power-Up Mine  |Mine to buy/collect                                          |
+|22|Rocket         |Rocket that is flying                                        |
+|23|Power-Up Rocket|Rocket to buy/collect                                        |
+|24|Airplane       |Airplane launched from base ship                             |
+
+### Rotation (rotation)
 |ID|Description|
 |--|-----------|
 |0 |Up         |
@@ -74,16 +125,7 @@ On the map ships have specified:
 |2 |Down       |
 |3 |Left       |
 
-### Ship Types (Objects)
-|ID|Name      |Speed|Shooting range   |Length|Description                                               |
-|--|----------|-----|-----------------|------|----------------------------------------------------------|
-|1 |Base Ship |0    |Infinity         |5     |Base Ship has airplanes on-board, limited movement        |
-|2 |Battleship|1    |25               |4     |Large and slow, can shoot far away                        |
-|3 |Submarine |3    |Infinity Straight|3     |Submarine can shoot torpedos in any direction but straight|
-|4 |Small Ship|2    |10               |2     |Faster ship but limited range                             |
-|5 |Fast Boat |5    |0                |1     |Can be used for intelligence of FOW                       |
-
-### Ship Damage
+### Ship Damage (info)
 Byte bitmask flag value (1=damaged, 0=undamaged). Ship segments start from the tail.
 |Value|Description                          |
 |-----|-------------------------------------|
@@ -96,48 +138,10 @@ Byte bitmask flag value (1=damaged, 0=undamaged). Ship segments start from the t
 |2    |Ship 2nd segment damaged             |
 |1    |Ship 1st segment (tail) damaged      |
 
-### Ship Rules
-- Damaged ship cannot move.
-- Ship cannot move into an occupied field.
-
-## Static Objects
-Objects that are to fill up the map so that it is not empty.
-
-### Static (Objects)
-|ID|Name      |Description                                                  |
-|--|----------|-------------------------------------------------------------|
-|10|Island    |Simple island                                                |
-|11|Rocks     |Rocks in sea                                                 |
-|12|Fish      |Big fish **NOT IMPLEMENTED FOR REALISM**                     |
-|13|Missed Hit|Marked square with missed hit **NOT IMPLEMENTED FOR REALISM**|
-|14|Hit Square|Shown as X on the map where the ship is hit                  |
-
-### Static object rules
-- Cannot be destroyed and not affected by hits.
-
-## Action (Objects)
-|ID|Name           |Description                                      |
-|--|---------------|-------------------------------------------------|
-|20|Mine           |Mine in sea                                      |
-|21|Power-Up Mine  |Mine to buy/collect                              |
-|22|Rocket         |Rocket that is flying                            |
-|23|Power-Up Rocket|Rocket to buy/collect                            |
-|24|Airplane       |Airplane launched from base ship                 |
-
-### Other rules
-- When buying a power-up it is counted as action.
-
 # Protocole
 **_Note that when a packet is mentioned it is not an OSI layer 2 packet but rather an array of data received using a TCP connection and how to process it within software._**
 
 - When the client makes a TCP connection with the server, the client sends a HELLO packet with the player's name. The server then responds with an ACK packet containing the player ID and team ID. The client then waits for the next packets. (**_INTR-0000_**)
-
-## Technical Info
-- Numbers are in network byte order (Big-Endian).
-- Length of some content doesn't include character \0 at the end of content.
-- After printable or string-type content we must ensure that there is binary zero at the end \0.
-- Regular update messages are sent out multiple times a second.
-- Player status 0 means "not ready" while 1 is "ready".
 
 ## Structures Used By Packets
 ### Player
