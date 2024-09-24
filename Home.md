@@ -198,7 +198,7 @@ This packet is an encapsulation for different-sized packets used by the game. Th
 |uint8_t |name_length      |Player name length  |
 |char    |name[name_length]|Player nickname     |
 
-### HELLO packet rules
+### Rules
 - After the client gets a TCP connection to the server it should send this packet that contains the player's chosen name.
 - The max name can be only 30 characters for displaying the name correctly.
 
@@ -208,7 +208,7 @@ This packet is an encapsulation for different-sized packets used by the game. Th
 |uint8_t|player_id    |Unique player ID|
 |uint8_t|team_id      |Player team ID  |
 
-### ACK packet rules
+### Rules
 - Server sends client unique player ID.
 - The server sends the client team ID based on the player count of each team.
 - If a player joins too late or the server is full then the team ID is 0 and the player is an observer.
@@ -230,7 +230,7 @@ This packet is an encapsulation for different-sized packets used by the game. Th
 |2           |Timer message. How much till the game ends                                                  |
 |3           |Message of a player status. Hits in target, hits missed, points, available options/power-ups|
 
-### MESSAGE packet rules
+### Rules
 - If the sender ID is 0, the sender is the server.
 - If the receiver ID is 0 then the message is for everyone.
 - The server needs to process messages accordingly.
@@ -261,11 +261,11 @@ This packet is an encapsulation for different-sized packets used by the game. Th
 |uint8_t|player_id    |Player ID  |
 |uint8_t|ship_type    |Ship type  |
 
-### Packet (5) YOU_PLACE packet rules
+### Rules
 - Server informs a player about ship types to place (sends multiple packets).
 
 ## Packet (6) I_PLACE (**_DATA-0033_**)
-**This packet uses Map Object struct to mark ship type, coordination, and rotation.
+_This packet uses Map Object struct to mark ship type, coordination, and rotation._
 
 ## Packet (7) YOU_GO (**_DATA-0034_**)
 |Type   |Variable name|Description|
@@ -280,7 +280,7 @@ This packet is an encapsulation for different-sized packets used by the game. Th
 |uint8_t|x            |Coordinate X to affect                    |
 |uint8_t|y            |Coordinate Y to affect                    |
 
-### I_GO rules
+### Rules
 - The server has to validate the action.
 
 ## Packet (9) END_GAME (**_DATA-0036_**)
