@@ -40,7 +40,7 @@ In this game players move around with their ships and shoot other players' ships
    1. The server waits for 30 seconds after players have joined before starting the next stage. A new player resets the timer. (**_LOGC-0007_**)
 
 ## Ship Placement
-1. The player receives a notification to place a ship. (**_INTR-0008_**)
+1. The player can place a ship. (**_INTR-0008_**)
    1. The player clicks on the map grid, and the ship's location appears on the map. (**_INTR-0009_**)
    2. The player can rotate the ship by pressing the button 'R'. The player can confirm the ship location with ENTER. (**_INTR-0010_**)
 2. After everyone placed ships server proceeds to the "Main Game" phase. (**_LOGC-0011_**)
