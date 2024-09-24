@@ -236,7 +236,7 @@ This packet is an encapsulation for different-sized packets used by the game. Th
 - The server needs to process messages accordingly.
 - Different message types should be shown according to UI.
 
-## Packet (3) STATUS
+## Packet (3) STATUS (**_DATA-0030_**)
 |Type   |Variable name|Description        |
 |-------|-------------|-------------------|
 |uint8_t|map_width    |Width units of map |
@@ -247,7 +247,7 @@ This packet is an encapsulation for different-sized packets used by the game. Th
 - Server informs players about the game status.
 - 0=Lobby, 1=Ship Placement, 2=Main Game.
 
-## Packet (4) STATE
+## Packet (4) STATE (**_DATA-0031_**)
 |Type     |Variable name            |Description    |
 |---------|-------------------------|---------------|
 |uint8_t  |object_count             |Object count   |
@@ -255,7 +255,7 @@ This packet is an encapsulation for different-sized packets used by the game. Th
 |uint8_t  |player_count             |Player count   |
 |Player   |players[player_count]    |Players in game|
 
-## Packet (5) YOU_PLACE
+## Packet (5) YOU_PLACE (**_DATA-0032_**)
 |Type   |Variable name|Description|
 |-------|-------------|-----------|
 |uint8_t|player_id    |Player ID  |
@@ -264,15 +264,15 @@ This packet is an encapsulation for different-sized packets used by the game. Th
 ### Packet (5) YOU_PLACE packet rules
 - Server informs a player about ship types to place (sends multiple packets).
 
-## Packet (6) I_PLACE
+## Packet (6) I_PLACE (**_DATA-0033_**)
 **This packet uses Map Object struct to mark ship type, coordination, and rotation.
 
-## Packet (7) YOU_GO
+## Packet (7) YOU_GO (**_DATA-0034_**)
 |Type   |Variable name|Description|
 |-------|-------------|-----------|
 |uint8_t|player_id    |Player ID  |
 
-## Packet (8) I_GO
+## Packet (8) I_GO (**_DATA-0035_**)
 |Type   |Variable name|Description                               |
 |-------|-------------|------------------------------------------|
 |uint8_t|player_id    |Player ID                                 |
@@ -283,7 +283,7 @@ This packet is an encapsulation for different-sized packets used by the game. Th
 ### I_GO rules
 - The server has to validate the action.
 
-## Packet (9) END_GAME
+## Packet (9) END_GAME (**_DATA-0036_**)
 |Type   |Variable name |Description                               |
 |-------|--------------|------------------------------------------|
 |uint8_t|winner_id     |Winner player ID                          |
