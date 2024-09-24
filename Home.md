@@ -53,6 +53,7 @@ In this game players move around with their ships and shoot other players' ships
    3. The player can click on the square to shoot if the square is in range and there is a move left. (**_INTR-0016_**)
    4. The player can end the turn by pressing ENTER. (**_INTR-0017_**)
 3. The game ends when 150 turns have passed or only one team ships are left in the game. (**_LOGC-0018_**)
+4. Players see a message about the winner. (**_INTR-0029_**)
 
 # Different Assumptions (not-functional)
 - Although a map is a 2D array of data it is important NOT to send information about empty squares over the network as that would be a waste of bandwidth and processing power.
