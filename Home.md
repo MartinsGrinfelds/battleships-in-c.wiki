@@ -21,22 +21,22 @@ In this game players move around with their ships and shoot other players' ships
 ## Lobby
 1. Players join the game and enter their names. (**_INTR-0000_**)
    - The player cannot register with a name that is already registered. (**_LOGC-0001_**)
-   - After registration main game window opens. (**_INTR-0025_**)
-      - Map at the top left (shows map and objects in it). (**_INTR-0026_**)
-      - Chat window at the bottom left (shows sender, receiver, and message). (**_INTR-0027_**)
-      - The status bar on the right side shows: (**_INTR-0028_**)
-         - Player name.
-         - Player ID.
-         - List of other player names and their team IDs.
-         - Number of team ships.
-         - Number of enemy ships.
-         - Message from the server (status on what to do).
-         - Message from client app (what is currently happening).
-2. It is possible to chat with other players using a public chat. (**_INTR-0002_**)
+2. After registration main game window opens. (**_INTR-0025_**)
+   - Map at the top left (shows map and objects in it). (**_INTR-0026_**)
+   - Chat window at the bottom left (shows sender, receiver, and message). (**_INTR-0027_**)
+   - The status bar on the right side shows: (**_INTR-0028_**)
+      - Player name.
+      - Player ID.
+      - List of other player names and their team IDs.
+      - Number of team ships.
+      - Number of enemy ships.
+      - Message from the server (status on what to do).
+      - Message from client app (what is currently happening).
+3. It is possible to chat with other players using a public chat. (**_INTR-0002_**)
    1. The player can choose the recipient from a list of all players. (**_INTR-0003_**)
    2. After choosing the recipient, the player can enter and send a message. (**_INTR-0004_**)
    3. The recipient sees the sender and message. (**_INTR-0005_**)
-3. When enough players are reached, the server will switch to "Ship Placement" mode. (**_LOGC-0006_**)
+4. When enough players are reached, the server will switch to "Ship Placement" mode. (**_LOGC-0006_**)
    1. The server waits for 30 seconds after players have joined before starting the next stage. A new player resets the timer. (**_LOGC-0007_**)
 
 ## Ship Placement
