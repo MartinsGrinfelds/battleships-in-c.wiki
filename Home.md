@@ -163,6 +163,14 @@ Byte bitmask flag value (1=damaged, 0=undamaged). Ship segments start from the t
 |uint8_t|player_name_length             |Player name length|
 |char   |player_name[player_name_length]|Player name       |
 
+### Player Status (player_status)
+|ID|Description                                            |
+|--|-------------------------------------------------------|
+|0 |New - player to register name                          |
+|1 |Registered - player registered with name               |
+|2 |Observer - player is in observer mode                  |
+|3 |Disconnected - player disconnected mid-game or in lobby|
+
 # Communication Protocole
 **_Note that when a packet is mentioned it is not an OSI layer 2 packet but rather an array of data received using a TCP connection and how to process it within software._**
 
