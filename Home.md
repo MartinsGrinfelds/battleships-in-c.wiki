@@ -21,7 +21,8 @@ In this game players move around with their ships and shoot other players' ships
 ## Lobby
 1. Players join the game and enter their names. (**_INTR-0000_**)
    - The player cannot register with a name that is already registered. (**_LOGC-0001_**)
-2. After registration main game window opens. (**_INTR-0025_**)
+   - Name should be in length from 1 to 20 characters. (**_LOGC-0037_**)
+2. After registration, the main game window opens. (**_INTR-0025_**)
    - Map at the top left (shows map and objects in it). (**_INTR-0026_**)
    - Chat window at the bottom left (shows sender, receiver, and message). (**_INTR-0027_**)
    - The status bar on the right side shows: (**_INTR-0028_**)
