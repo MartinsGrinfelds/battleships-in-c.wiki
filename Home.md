@@ -212,16 +212,19 @@ This packet is an encapsulation for different-sized packets used by the game. Th
 - The max name can be only 30 characters for displaying the name correctly.
 
 ## Packet (1) ACK (**_DATA-0023_**)
-|Type   |Variable name|Description     |
-|-------|-------------|----------------|
-|uint8_t|player_id    |Unique player ID|
-|uint8_t|team_id      |Player team ID  |
+|Type   |Variable name |Description     |
+|-------|--------------|----------------|
+|uint8_t|player_id     |Unique player ID|
+|uint8_t|team_id       |Player team ID  |
+|uint8_t|message_length|Message length  |
+|char   |message       |Message         |
 
 ### Rules
 - Server sends client unique player ID.
 - The server sends the client team ID based on the player count of each team.
 - If a player joins too late or the server is full then the team ID is 0 and the player is an observer.
 - If player_id is 0 then the connection failed.
+- Message can contain connection failure description.
 
 ## Packet (2) MESSAGE (**_DATA-0024_**)
 |Type   |Variable name          |Description     |
