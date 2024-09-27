@@ -191,7 +191,7 @@ This packet is an encapsulation for different-sized packets used by the game. Th
 |ID|Packet type |Description                                                                            |
 |--|------------|---------------------------------------------------------------------------------------|
 |0 |HELLO       |The client asks the server to join the game                                            |
-|1 |ACK         |Server responds that the player is added successfully                                  |
+|1 |ACK         |Server responds that the player is added successfully or failed to add                 |
 |2 |MESSAGE     |Textual message either from the player or server                                       |
 |3 |STATUS      |The server decides when to change game status either to "Ship Placement" or "Main Game"|
 |4 |STATE       |State of the game and information is being sent within the setup and game phases       |
