@@ -5,15 +5,16 @@ An external Google Docs document contained all the relevant information about th
 
 **This documentation is a one-pager. Everything about functionality should be here. Each functionality will have an ID to relate it to code and task tickets.**
 
-## ID Format
+## ID Format (**From now use IDs only from Jira**)
 
-Format: CAT-XXXX
-* CAT: A four-letter abbreviation that represents a broader category of functionality within the code:
-  * DATA: For anything related to data structures, storage, or data manipulation.
-  * LOGC: For core logic, algorithms, and processing.
-  * INTR: For user interactions, input handling, and UI elements.
-  * OTHR: For other things that don’t fit a specific category (**USE RARE**).
-* XXXX: A unique four-digit number. This number should be unique across **all** categories.
+Include IDs into Wiki for traceability ~Format CAT-XXXX~ **IDs generated within Jira**
+* ~CAT: A four-letter abbreviation that represents a broader category of functionality within the code:~
+* Epic types (Jira):
+  * DATA (**Data Storage**): For data structures, storage, or manipulation.
+  * LOGC (**Core Logic**): For core logic, algorithms, and processing.
+  * INTR (**User Interaction**): For user interactions, input handling, and UI elements.
+  * OTHR (**Other Tasks**): For other things that don’t fit a specific category (**USE RARE**).
+* ~XXXX: A unique four-digit number. This number should be unique across **all** categories.~
 
 # Game Description
 In this game players move around with their ships and shoot other players' ships. The game has 3 states "Lobby", "Ship Placement", and "Main Game". Each state is described below. Players can join the game at any moment but those who join after the lobby closes can only watch the ongoing game.
@@ -46,7 +47,7 @@ In this game players move around with their ships and shoot other players' ships
    2. The player can rotate the ship by pressing the button 'R'. The player can confirm the ship location with ENTER. (**_INTR-0010_**)
 2. After everyone placed ships server proceeds to the "Main Game" phase. (**_LOGC-0011_**)
 
-## Main Game (OMG kā es šito gribu LIVE mode taisīt, nevis turn-based)
+## Main Game
 1. The game happens in turns. Each turn a player from a different team will act. If there are multiple players in team second player will have to wait till one round of teams has done moves. (**_LOGC-0012_**)
 2. Active player receives a notification to do a move. (**_INTR-0013_**)
    1. The player can choose a ship with Numpad. When pressing ENTER confirms the selection. (**_INTR-0014_**)
@@ -56,7 +57,7 @@ In this game players move around with their ships and shoot other players' ships
 3. The game ends when 150 turns have passed or only one team ships are left in the game. (**_LOGC-0018_**)
 4. Players see a message about the winner. (**_INTR-0029_**)
 
-# Different Assumptions (not-functional)
+# Different Requirements
 - Although a map is a 2D array of data it is important NOT to send information about empty squares over the network as that would be a waste of bandwidth and processing power.
 
 |Y\X|X0 |X1 |X2 |.. |XN |
@@ -74,9 +75,10 @@ In this game players move around with their ships and shoot other players' ships
 - If the sequence number reaches the maximum value it starts again from 0.
 - The packet is invalid if the sequence number is lower than previously received (except if it is 0).
 - The packet is invalid if the checksum is wrong.
+- Damaged ship cannot move.
+- Ship cannot move into an occupied field.
 
-# TEMP SECTION
-### Object Types (object_type)
+## Ship Properties (object_type)
 |ID|Name      |Speed|Shooting range   |Length|Description                                               |
 |--|----------|-----|-----------------|------|----------------------------------------------------------|
 |1 |Base Ship |0    |Infinity         |5     |Base Ship has airplanes on-board, limited movement        |
@@ -84,23 +86,6 @@ In this game players move around with their ships and shoot other players' ships
 |3 |Submarine |3    |Infinity Straight|3     |Submarine can shoot torpedos in any direction but straight|
 |4 |Small Ship|2    |10               |2     |Faster ship but limited range                             |
 |5 |Fast Boat |5    |0                |1     |Can be used for intelligence of FOW                       |
-
-## Ships
-Ships have different parameters:
-- Speed (how many map units can ship move within one turn).
-- Shooting range.
-- Size in length.
-
-On the map ships have specified:
-- Coordinates (ship back x/y).
-- Rotation (around ship back).
-
-### Ship Rules
-- Damaged ship cannot move.
-- Ship cannot move into an occupied field.
-
-### Other rules
-- When buying a power-up it is counted as action.
 
 # Data Storage
 ## Map Object (**_DATA-0019_**)
@@ -193,13 +178,12 @@ This packet is an encapsulation for different-sized packets used by the game. Th
 |0 |HELLO       |The client asks the server to join the game                                            |
 |1 |ACK         |Server responds that the player is added successfully or failed to add                 |
 |2 |MESSAGE     |Textual message either from the player or server                                       |
-|3 |STATUS      |The server decides when to change game status either to "Ship Placement" or "Main Game"|
-|4 |STATE       |State of the game and information is being sent within the setup and game phases       |
-|5 |YOU_PLACE   |The server informs the client to place a specific ship                                 |
-|6 |I_PLACE     |The client sends information about where to place the ship                             |
-|7 |YOU_GO      |The server informs the client that an action can be performed                          |
-|8 |I_GO        |The client informs the server about the performed action                               |
-|9 |END_GAME    |When the server decides that there is a winner this information is sent out            |
+|3 |STATE       |State of the game and information is being sent within the setup and game phases       |
+|4 |YOU_PLACE   |The server informs the client to place a specific ship                                 |
+|5 |I_PLACE     |The client sends information about where to place the ship                             |
+|6 |YOU_GO      |The server informs the client that an action can be performed                          |
+|7 |I_GO        |The client informs the server about the performed action                               |
+|8 |END_GAME    |When the server decides that there is a winner this information is sent out            |
 
 ## Packet (0) HELLO (**_DATA-0022_**)
 |Type    |Variable name    |Description         |
@@ -248,26 +232,23 @@ This packet is an encapsulation for different-sized packets used by the game. Th
 - The server needs to process messages accordingly.
 - Different message types should be shown according to UI.
 
-## Packet (3) STATUS (**_DATA-0030_**)
-|Type   |Variable name|Description        |
-|-------|-------------|-------------------|
-|uint8_t|map_width    |Width units of map |
-|uint8_t|map_height   |Height units of map|
-|uint8_t|status       |Game status        |
+## Packet (3) STATE (**_DATA-0031_**)
+|Type     |Variable name            |Description        |
+|---------|-------------------------|-------------------|
+|uint8_t  |map_width                |Width units of map |
+|uint8_t  |map_height               |Height units of map|
+|uint8_t  |status                   |Game status        |
+|uint8_t  |object_count             |Object count       |
+|MapObject|map_objects[object_count]|Map objects        |
+|uint8_t  |player_count             |Player count       |
+|Player   |players[player_count]    |Players in game    |
 
-### STATUS packet rules
-- Server informs players about the game status.
-- 0=Lobby, 1=Ship Placement, 2=Main Game.
+### STATE packet rules
+- The server informs players of the state of the game.
+- Status: 0=Lobby, 1=Ship Placement, 2=Main Game.
+- Enemy should receive information about ships only in view range. (**_BIC-73_**)
 
-## Packet (4) STATE (**_DATA-0031_**)
-|Type     |Variable name            |Description    |
-|---------|-------------------------|---------------|
-|uint8_t  |object_count             |Object count   |
-|MapObject|map_objects[object_count]|Map objects    |
-|uint8_t  |player_count             |Player count   |
-|Player   |players[player_count]    |Players in game|
-
-## Packet (5) YOU_PLACE (**_DATA-0032_**)
+## Packet (4) YOU_PLACE (**_DATA-0032_**)
 |Type   |Variable name|Description|
 |-------|-------------|-----------|
 |uint8_t|player_id    |Player ID  |
@@ -276,15 +257,15 @@ This packet is an encapsulation for different-sized packets used by the game. Th
 ### Rules
 - Server informs a player about ship types to place (sends multiple packets).
 
-## Packet (6) I_PLACE (**_DATA-0033_**)
+## Packet (5) I_PLACE (**_DATA-0033_**)
 _This packet uses Map Object struct to mark ship type, coordination, and rotation._
 
-## Packet (7) YOU_GO (**_DATA-0034_**)
+## Packet (6) YOU_GO (**_DATA-0034_**)
 |Type   |Variable name|Description|
 |-------|-------------|-----------|
 |uint8_t|player_id    |Player ID  |
 
-## Packet (8) I_GO (**_DATA-0035_**)
+## Packet (7) I_GO (**_DATA-0035_**)
 |Type   |Variable name|Description                               |
 |-------|-------------|------------------------------------------|
 |uint8_t|player_id    |Player ID                                 |
@@ -295,7 +276,7 @@ _This packet uses Map Object struct to mark ship type, coordination, and rotatio
 ### Rules
 - The server has to validate the action.
 
-## Packet (9) END_GAME (**_DATA-0036_**)
+## Packet (8) END_GAME (**_DATA-0036_**)
 |Type   |Variable name |Description                               |
 |-------|--------------|------------------------------------------|
 |uint8_t|winner_id     |Winner player ID                          |
