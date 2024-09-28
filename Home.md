@@ -156,13 +156,13 @@ Byte bitmask flag value (1=damaged, 0=undamaged). Ship segments start from the t
 |1    |Ship 1st segment (tail) damaged      |
 
 ## Player (**_DATA-0020_**)
-|Type   |Variable name                  |Description       |
-|-------|-------------------------------|------------------|
-|uint8_t|player_id                      |Player ID         |
-|uint8_t|team_id                        |Team ID           |
-|uint8_t|player_status                  |Player status     |
-|uint8_t|player_name_length             |Player name length|
-|char   |player_name[player_name_length]|Player name       |
+|Type   |Variable name         |Description       |
+|-------|----------------------|------------------|
+|int    |socket_nr             |Socket Nr         |
+|uint8_t|id                    |Player ID         |
+|uint8_t|team_id               |Team ID           |
+|uint8_t|status                |Player status     |
+|char   |username[MAX_USERNAME]|Player name       |
 
 ### Player Status (player_status)
 |ID|Description                                            |
@@ -182,7 +182,7 @@ This packet is an encapsulation for different-sized packets used by the game. Th
 |Type    |Variable name        |Description                                                                                                          |
 |--------|---------------------|---------------------------------------------------------------------------------------------------------------------|
 |uint32_t|sequence_number      |Can be used to test if the packet number is correct                                                                  |
-|uint32_t|content_size         |Refers to how large packet content will be                                                                           |
+|size_t  |content_size         |Refers to how large packet content will be                                                                           |
 |uint8_t |packet_type_id       |Notes sub-packet (struct) type within the content                                                                    |
 |uint8_t |checksum             |Calculated by XORing (^=) 00000000 with each byte within this packet from start till sub-packet end (except checksum)|
 |char    |content[content_size]|Sub-packet                                                                                                           |
