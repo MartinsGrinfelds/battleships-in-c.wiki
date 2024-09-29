@@ -6,6 +6,7 @@ An external Google Docs document contained all the relevant information about th
 **This documentation is a one-pager. Everything about functionality should be here. Each functionality will have an ID to relate it to code and task tickets.**
 
 ## ID Format (**From now use IDs only from Jira**)
+> This Wiki consists of both types of IDs: In specified format, and format from Jira.
 
 Include IDs into Wiki for traceability ~Format CAT-XXXX~ **IDs generated within Jira**
 * ~CAT: A four-letter abbreviation that represents a broader category of functionality within the code:~
@@ -34,7 +35,7 @@ In this game players move around with their ships and shoot other players' ships
       - Number of enemy ships.
       - Message from the server (status on what to do).
       - Message from client app (what is currently happening).
-3. It is possible to chat with other players using a public chat. (**_INTR-0002_**)
+3. Chatting with other players using a public chat is possible. (**_INTR-0002_**)
    1. The player can choose the recipient from a list of all players. (**_INTR-0003_**)
    2. After choosing the recipient, the player can enter and send a message. (**_INTR-0004_**)
    3. The recipient sees the sender and message. (**_INTR-0005_**)
