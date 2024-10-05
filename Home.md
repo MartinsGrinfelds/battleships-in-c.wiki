@@ -46,7 +46,7 @@ In this game players move around with their ships and shoot other players' ships
 1. The player can place a ship. (**_INTR-0008_**)
    1. The player clicks on the map grid, and the ship's location appears on the map. (**_INTR-0009_**)
    2. The player can rotate the ship by pressing the button 'R'. The player can confirm the ship location with ENTER. (**_INTR-0010_**)
-2. After everyone placed ships server proceeds to the "Main Game" phase. (**_LOGC-0011_**)
+2. After everyone has placed ships, the server proceeds to the "Main Game" phase. (**_LOGC-0011_**)
 
 ## Main Game
 1. The game happens in turns. Each turn a player from a different team will act. If there are multiple players in team second player will have to wait till one round of teams has done moves. (**_LOGC-0012_**)
