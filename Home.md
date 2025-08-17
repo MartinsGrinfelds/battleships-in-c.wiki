@@ -44,8 +44,9 @@ In this game players move around with their ships and shoot other players' ships
 
 ## Ship Placement
 1. The player can place a ship. (**_INTR-0008_**)
-   1. The player clicks on the map grid, and the ship's location appears on the map. (**_INTR-0009_**)
-   2. The player can rotate the ship by pressing the button 'R'. The player can confirm the ship location with ENTER. (**_INTR-0010_**)
+   1. Depending on team count (max 4 teams, min 2) there will be 20x20 squares on each map corner to place ships and not interfere with enemy.
+   2. The player clicks on the map grid, and the ship's location appears on the map. (**_INTR-0009_**)
+   3. The player can rotate the ship by pressing the button 'R'. The player can confirm the ship location with ENTER. (**_INTR-0010_**)
 2. After everyone has placed ships, the server proceeds to the "Main Game" phase. (**_LOGC-0011_**)
 
 ## Main Game
@@ -78,6 +79,7 @@ In this game players move around with their ships and shoot other players' ships
 - The packet is invalid if the checksum is wrong.
 - Damaged ship cannot move.
 - Ship cannot move into an occupied field.
+- Min map size is 40x40.
 
 ## Ship Properties (object_type)
 |ID|Name      |Speed|Shooting range   |Length|Description                                               |
