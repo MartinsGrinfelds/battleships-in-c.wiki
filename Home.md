@@ -271,12 +271,18 @@ _This packet uses Map Object struct to mark ship type, coordination, and rotatio
 |uint8_t|player_id    |Player ID  |
 
 ## Packet (7) I_GO (**_DATA-0035_**)
-|Type   |Variable name|Description                               |
-|-------|-------------|------------------------------------------|
-|uint8_t|player_id    |Player ID                                 |
-|uint8_t|action       |Action that is either rotation or gun type|
-|uint8_t|x            |Coordinate X to affect                    |
-|uint8_t|y            |Coordinate Y to affect                    |
+|Type   |Variable name|Description                      |
+|-------|-------------|---------------------------------|
+|uint8_t|player_id    |Player ID                        |
+|uint8_t|action       |Either move or shoot             |
+|uint8_t|x            |Coordinate X to affect           |
+|uint8_t|y            |Coordinate Y to affect           |
+
+### Action (action)
+|ID|Description|
+|--|-----------|
+|0 |Move       |
+|1 |Shoot      |
 
 ### Rules
 - The server has to validate the action.
